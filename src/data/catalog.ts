@@ -35,8 +35,10 @@ export interface CartItem {
   hasAlcohol: boolean;
   isEventPackage?: boolean;
   eventDetails?: {
+    hasAlcohol: boolean;
     cupSize: '6 Oz' | '8 Oz';
     vasosCount: number;
+    unitPrice: number;
     flavors: string[];
   };
 }
@@ -78,29 +80,118 @@ export const WHATSAPP_NUMBERS = {
   },
 };
 
-export const EVENT_PACKAGES = [
-  { vasos: 30, price6oz: 210000, price8oz: 270000 },
-  { vasos: 40, price6oz: 280000, price8oz: 360000 },
-  { vasos: 50, price6oz: 350000, price8oz: 450000 },
-  { vasos: 60, price6oz: 420000, price8oz: 540000 },
-  { vasos: 70, price6oz: 490000, price8oz: 630000 },
-  { vasos: 80, price6oz: 560000, price8oz: 720000 },
-  { vasos: 100, price6oz: 700000, price8oz: 900000 },
+export type EventDrinkType = 'sin-alcohol' | 'con-alcohol';
+
+export const EVENT_PRICING: Record<
+  EventDrinkType,
+  {
+    label: string;
+    subtitle: string;
+    price6oz: number;
+    price8oz: number;
+  }
+> = {
+  'sin-alcohol': {
+    label: 'Sin Alcohol',
+    subtitle: 'Refrescantes y frutales para toda ocasión',
+    price6oz: 7000,
+    price8oz: 9000,
+  },
+  'con-alcohol': {
+    label: 'Con Alcohol',
+    subtitle: 'Coctelería frozen lista para prender la fiesta',
+    price6oz: 9000,
+    price8oz: 11000,
+  },
+};
+
+export const EVENT_VASOS_OPTIONS = [30, 40, 50, 60, 70, 80, 100] as const;
+
+export interface EventFlavorOption {
+  id: string;
+  label: string;
+  value: string;
+  description: string;
+  accentHex: string;
+  image: string;
+}
+
+export const EVENT_FLAVORS_SIN_ALCOHOL: EventFlavorOption[] = [
+  {
+    id: 'ev-sin-maracumango',
+    label: 'Maracumango',
+    value: 'Maracumango',
+    description: 'Fusión tropical dulce y cítrica',
+    accentHex: '#EA580C',
+    image: STUDIO_IMAGES.maracuyaPassion,
+  },
+  {
+    id: 'ev-sin-sparkie',
+    label: 'Sparkie',
+    value: 'Sparkie',
+    description: 'Explosión cítrica frutal',
+    accentHex: '#CA8A04',
+    image: STUDIO_IMAGES.luloCitrico,
+  },
+  {
+    id: 'ev-sin-limonada-cerezada',
+    label: 'Limonada Cerezada',
+    value: 'Limonada Cerezada',
+    description: 'Limón fresco con cereza roja',
+    accentHex: '#DC2626',
+    image: STUDIO_IMAGES.limonadaCereza,
+  },
+  {
+    id: 'ev-sin-mango-ice',
+    label: 'Mango Ice',
+    value: 'Mango Ice',
+    description: 'Pulpa dulce de mango maduro',
+    accentHex: '#D97706',
+    image: STUDIO_IMAGES.mangoAmarillo,
+  },
+  {
+    id: 'ev-sin-uva-azul',
+    label: 'Uva Azul',
+    value: 'Uva Azul',
+    description: 'Mora azul intensa y dulce',
+    accentHex: '#0284C7',
+    image: STUDIO_IMAGES.morazulAzul,
+  },
 ];
 
-export const EVENT_FLAVORS_SIN_ALCOHOL = [
-  'Maracumango',
-  'Sparkie',
-  'Limonada Cerezada',
-  'Mango Ice',
-  'Uva Azul',
-];
-
-export const EVENT_FLAVORS_CON_ALCOHOL = [
-  'Limonada Cerezada (con alcohol)',
-  'Magis Garden (con alcohol)',
-  'Maracumango (con alcohol)',
-  'Babaluu (con alcohol)',
+export const EVENT_FLAVORS_CON_ALCOHOL: EventFlavorOption[] = [
+  {
+    id: 'ev-con-limonada-cerezada',
+    label: 'Limonada Cerezada',
+    value: 'Limonada Cerezada (con alcohol)',
+    description: 'Ron con limón y cereza roja',
+    accentHex: '#DC2626',
+    image: STUDIO_IMAGES.limonadaCereza,
+  },
+  {
+    id: 'ev-con-magic-garden',
+    label: 'Magic Garden',
+    value: 'Magic Garden (con alcohol)',
+    description: 'Vodka, mango y maracuyá',
+    accentHex: '#16A34A',
+    image: STUDIO_IMAGES.mangoBicheVerde,
+  },
+  {
+    id: 'ev-con-maracumango',
+    label: 'Maracumango',
+    value: 'Maracumango (con alcohol)',
+    description: 'Licor tropical de maracuyá y mango',
+    accentHex: '#EA580C',
+    image: STUDIO_IMAGES.maracuyaPassion,
+  },
+  {
+    id: 'ev-con-babalu',
+    label: 'Babalú',
+    value: 'Babalú (con alcohol)',
+    description: 'Whisky, tequila, fresa y manzana',
+    accentHex: '#7C3AED',
+    image: STUDIO_IMAGES.uvaMorado,
+  },
 ];
 
 const BRAND: "Los Gran' Ice" = "Los Gran' Ice";

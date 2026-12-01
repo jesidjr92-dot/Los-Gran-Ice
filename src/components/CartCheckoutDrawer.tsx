@@ -113,7 +113,7 @@ export const CartCheckoutDrawer: React.FC<CartCheckoutDrawerProps> = ({
       if (item.isEventPackage && item.eventDetails) {
         lines.push(`${index + 1}. *${item.name}* — ${subtotal}`);
         lines.push(
-          `   Tamaño: ${item.eventDetails.cupSize} · ${item.eventDetails.vasosCount} vasos`
+          `   Línea: ${item.eventDetails.hasAlcohol ? 'Con Alcohol' : 'Sin Alcohol'} · Vaso ${item.eventDetails.cupSize} (${formatCOP(item.eventDetails.unitPrice)} c/u) × ${item.eventDetails.vasosCount} vasos`
         );
         lines.push(`   Sabores: ${item.eventDetails.flavors.join(', ')}`);
       } else {

@@ -138,29 +138,33 @@ export default function App() {
   };
 
   const handleAddEventPackage = (payload: {
+    hasAlcohol: boolean;
     cupSize: '6 Oz' | '8 Oz';
     vasosCount: number;
     unitPrice: number;
     totalPrice: number;
     flavors: string[];
   }) => {
-    const cartKey = `event-${payload.cupSize}-${payload.vasosCount}-${payload.flavors.join('-')}-${Date.now()}`;
+    const modeLabel = payload.hasAlcohol ? 'Con Alcohol' : 'Sin Alcohol';
+    const cartKey = `event-${payload.hasAlcohol ? 'con' : 'sin'}-${payload.cupSize}-${payload.vasosCount}-${payload.flavors.join('-')}-${Date.now()}`;
     setCart((prev) => [
       ...prev,
       {
         cartKey,
         productId: 'gran-ice-evento',
-        name: `Paquete Eventos ${payload.vasosCount} Vasos`,
+        name: `Paquete Eventos ${payload.vasosCount} Vasos (${modeLabel})`,
         brand: "Los Gran' Ice",
-        categoryLabel: 'Eventos · Vasos servidos',
+        categoryLabel: `Eventos · ${modeLabel} (${payload.cupSize})`,
         size: payload.cupSize,
         price: payload.totalPrice,
         quantity: 1,
-        hasAlcohol: payload.flavors.some((f) => f.includes('con alcohol')),
+        hasAlcohol: payload.hasAlcohol,
         isEventPackage: true,
         eventDetails: {
+          hasAlcohol: payload.hasAlcohol,
           cupSize: payload.cupSize,
           vasosCount: payload.vasosCount,
+          unitPrice: payload.unitPrice,
           flavors: payload.flavors,
         },
       },
